@@ -36,7 +36,7 @@ def infer_node_name_from_func(func: Callable[..., Any]) -> str:
 class Node(Generic[FuncParams, FuncReturns]):
     func: Callable[FuncParams, FuncReturns]
     name: str
-    inputs: tuple["Input | View", ...]
+    inputs: tuple[Input | "View", ...]
     outputs: tuple[Output, ...]
     tags: list[str] | dict[str, Any] = field(default_factory=list, hash=False)
 
@@ -97,7 +97,7 @@ class Node(Generic[FuncParams, FuncReturns]):
         func: Callable[FuncParams, FuncReturns],
         *,
         name: str | None = None,
-        inputs: Sequence[Input] | Input | None = None,
+        inputs: Sequence[Input | Callable] | Input | Callable | None = None,
         outputs: Sequence[Output] | Output | None = None,
         tags: list[str] | dict[str, Any] | None = None,
     ) -> "Node[FuncParams, FuncReturns]":
@@ -114,7 +114,7 @@ class Node(Generic[FuncParams, FuncReturns]):
             A Node instance.
         """
 
-        inputs = [
+        inputs_: list[Input | View] = [
             get_view(i) if callable(i) else i
             for i in _sequence_to_tuple(inputs)
         ]
@@ -124,7 +124,7 @@ class Node(Generic[FuncParams, FuncReturns]):
         return cls(
             func=func,
             name=resolved_name,
-            inputs=_sequence_to_tuple(inputs),
+            inputs=tuple(inputs_),
             outputs=_sequence_to_tuple(outputs),
             tags=[] if tags is None else tags,
         )
@@ -336,7 +336,8 @@ def node(
                 # Purpose of this inner is to create a new function from `f`
                 return f(*args, **kwargs)
 
-            inner.__ordeq_node__ = Node.from_func(  # type: ignore[attr-defined]
+            inner.__ordeq_node__ = Node.from_func(
+                # type: ignore[attr-defined]
                 inner, inputs=inputs, outputs=outputs, tags=tags
             )
             return inner
@@ -447,7 +448,8 @@ def view(
                 # Purpose of this inner is to create a new function from `f`
                 return f(*args, **kwargs)
 
-            inner.__ordeq_view__ = View.from_func(  # type: ignore[attr-defined]
+            inner.__ordeq_view__ = View.from_func(
+                # type: ignore[attr-defined]
                 inner, inputs=inputs, outputs=Sentinel(), tags=tags
             )
             return inner

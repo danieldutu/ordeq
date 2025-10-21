@@ -2212,6 +2212,7 @@ test = [
     { name = "cloudpathlib", extra = ["s3"] },
     { name = "ordeq-common" },
     { name = "ordeq-test-utils" },
+    { name = "pandas" },
 ]
 
 [package.metadata]
@@ -2221,6 +2222,7 @@ test = [
     { name = "cloudpathlib", extras = ["s3"], specifier = ">=0.20.0" },
     { name = "ordeq-common", editable = "packages/ordeq-common" },
     { name = "ordeq-test-utils", editable = "packages/ordeq-test-utils" },
+    { name = "pandas" },
 ]
 
 [[package]]

@@ -11,8 +11,7 @@ EdgesType = dict[Node, list[Node]]
 
 
 def _collect_views(nodes: set[Node]) -> set[View]:
-    """
-    Recursively collects all views from the given nodes.
+    """Recursively collects all views from the given nodes.
 
     Args:
         nodes: set of `Node` objects
@@ -29,8 +28,7 @@ def _collect_views(nodes: set[Node]) -> set[View]:
 
 
 def _replace_view_inputs_with_sentinel_ios(*nodes: Node):
-    """
-    Replaces any view inputs in the given nodes with their sentinel IOs.
+    """Replaces any view inputs in the given nodes with their sentinel IOs.
 
     Args:
         nodes: set of `Node` objects
@@ -41,17 +39,18 @@ def _replace_view_inputs_with_sentinel_ios(*nodes: Node):
 
     replaced = []
     for node in nodes:
-        inputs = list(node.inputs)
+        inputs = []
         for i, input_ in enumerate(node.inputs):
             if isinstance(input_, View):
-                inputs[i] = input_.outputs[0]
-        replaced.append(node._replace(inputs=inputs))
+                inputs.append(input_.outputs[0])
+            else:
+                inputs.append(input_)
+        replaced.append(node._replace(inputs=inputs))  # type: ignore[arg-type]
     return replaced
 
 
 def _expand_nodes_with_views(nodes: Iterable[Node]) -> list[Node]:
-    """
-    Expands the collection of nodes to include any views they depend on,
+    """Expands the collection of nodes to include any views they depend on,
     and replaces view inputs with their sentinel IOs.
 
     Args:

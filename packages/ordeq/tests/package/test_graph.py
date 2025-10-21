@@ -3,10 +3,10 @@ from unittest.mock import Mock
 import pytest
 from ordeq._graph import (
     _build_graph,
+    _collect_views,
     _find_sink_nodes,
     _find_topological_ordering,
     _nodes,
-    _collect_views,
 )
 from ordeq._nodes import Node, View
 from ordeq_common import StringBuffer
