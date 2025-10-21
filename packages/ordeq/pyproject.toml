@@ -30,6 +30,7 @@ test = [
     "cloudpathlib[s3]>=0.20.0",
     "ordeq-common",
     "ordeq_test_utils",
+    "pandas",
 ]
 
 [tool.setuptools_scm]

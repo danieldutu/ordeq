@@ -10,15 +10,35 @@ except ImportError:
 EdgesType = dict[Node, list[Node]]
 
 
-def collect_views(nodes: set[Node]) -> set[View]:
+def _collect_views(nodes: set[Node]) -> set[View]:
+    """
+    Recursively collects all views from the given nodes.
+
+    Args:
+        nodes: set of `Node` objects
+
+    Returns:
+        a set of `View` objects
+    """
+
     views = set()
     for node in nodes:
         node_views = set(node.views)
-        views |= node_views | collect_views(node_views)
+        views |= node_views | _collect_views(node_views)
     return views
 
 
-def replace_view_inputs_with_sentinel_ios(*nodes: Node):
+def _replace_view_inputs_with_sentinel_ios(*nodes: Node):
+    """
+    Replaces any view inputs in the given nodes with their sentinel IOs.
+
+    Args:
+        nodes: set of `Node` objects
+
+    Returns:
+        a list of `Node` objects with view inputs replaced
+    """
+
     replaced = []
     for node in nodes:
         inputs = list(node.inputs)
@@ -27,6 +47,23 @@ def replace_view_inputs_with_sentinel_ios(*nodes: Node):
                 inputs[i] = input_.outputs[0]
         replaced.append(node._replace(inputs=inputs))
     return replaced
+
+
+def _expand_nodes_with_views(nodes: Iterable[Node]) -> list[Node]:
+    """
+    Expands the collection of nodes to include any views they depend on,
+    and replaces view inputs with their sentinel IOs.
+
+    Args:
+        nodes: iterable of `Node` objects
+
+    Returns:
+        a list of nodes objects with views expanded and inputs replaced
+    """
+
+    nodes = set(nodes)
+    nodes |= _collect_views(nodes)
+    return _replace_view_inputs_with_sentinel_ios(*nodes)
 
 
 def _build_graph(nodes: Iterable[Node]) -> EdgesType:
@@ -41,10 +78,6 @@ def _build_graph(nodes: Iterable[Node]) -> EdgesType:
     Raises:
         ValueError: if an output is defined by more than one node
     """
-
-    nodes = set(nodes)
-    nodes |= collect_views(nodes)
-    nodes = replace_view_inputs_with_sentinel_ios(*nodes)
 
     output_to_node: dict = {}
     input_to_nodes: dict = {}
@@ -108,7 +141,7 @@ class NodeGraph:
 
     @classmethod
     def from_nodes(cls, nodes: Iterable[Node]) -> Self:
-        return cls(_build_graph(nodes))
+        return cls(_build_graph(_expand_nodes_with_views(nodes)))
 
     @property
     def topological_ordering(self) -> tuple[Node, ...]:

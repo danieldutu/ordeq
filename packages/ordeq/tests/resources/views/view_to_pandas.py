@@ -1,13 +1,21 @@
 from ordeq import node, run, view
 from ordeq_common import Literal
-import duckdb
 import pandas as pd
 
-csv = Literal(duckdb.values((1, 2, 3)))
+
+class MockDuckDbValues:
+    def __init__(self, data):
+        self.data = data
+
+    def to_df(self):
+        return pd.DataFrame(self.data, columns=["value"])
+
+
+csv = Literal(MockDuckDbValues((1, 2, 3)))
 
 
 @view(inputs=csv)
-def csv_as_df(data: duckdb.DuckDBPyRelation) -> pd.DataFrame:
+def csv_as_df(data: MockDuckDbValues) -> pd.DataFrame:
     return data.to_df()
 
 
