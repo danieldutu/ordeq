@@ -92,12 +92,12 @@ class Node(Generic[FuncParams, FuncReturns]):
         )
 
     @classmethod
-    def create(
+    def from_func(
         cls,
         func: Callable[FuncParams, FuncReturns],
         *,
         name: str | None = None,
-        inputs: Sequence[Input | Callable] | Input | Callable | None = None,
+        inputs: Sequence[Input] | Input | None = None,
         outputs: Sequence[Output] | Output | None = None,
         tags: list[str] | dict[str, Any] | None = None,
     ) -> "Node[FuncParams, FuncReturns]":
@@ -114,10 +114,6 @@ class Node(Generic[FuncParams, FuncReturns]):
             A Node instance.
         """
 
-        inputs = [
-            get_view(i) if callable(i) else i
-            for i in _sequence_to_tuple(inputs)
-        ]
         resolved_name = (
             name if name is not None else infer_node_name_from_func(func)
         )
@@ -336,7 +332,7 @@ def node(
                 # Purpose of this inner is to create a new function from `f`
                 return f(*args, **kwargs)
 
-            inner.__ordeq_node__ = Node.create(  # type: ignore[attr-defined]
+            inner.__ordeq_node__ = Node.from_func(  # type: ignore[attr-defined]
                 inner, inputs=inputs, outputs=outputs, tags=tags
             )
             return inner
@@ -350,7 +346,7 @@ def node(
         # The purpose of this wrapper is to create a new function from `func`
         return func(*args, **kwargs)
 
-    wrapper.__ordeq_node__ = Node.create(  # type: ignore[attr-defined]
+    wrapper.__ordeq_node__ = Node.from_func(  # type: ignore[attr-defined]
         wrapper, inputs=inputs, outputs=outputs, tags=tags
     )
     return wrapper
