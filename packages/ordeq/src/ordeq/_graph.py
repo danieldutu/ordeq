@@ -43,7 +43,7 @@ def _build_graph(nodes: Iterable[Node]) -> EdgesType:
     """
 
     nodes = set(nodes)
-    nodes = nodes | collect_views(nodes)
+    nodes |= collect_views(nodes)
     nodes = replace_view_inputs_with_sentinel_ios(*nodes)
 
     output_to_node: dict = {}

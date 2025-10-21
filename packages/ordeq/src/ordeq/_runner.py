@@ -134,12 +134,11 @@ def _run_graph(
                 io_obj.unpersist()
 
     # remove sentinels from data store
-    patched_data_store = {
+    return {
         k: v
         for k, v in patched_data_store.items()
         if not isinstance(k, Sentinel)
     }
-    return patched_data_store
 
 
 def _patch_io(
