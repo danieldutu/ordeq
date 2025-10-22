@@ -65,8 +65,12 @@ class Node(Generic[FuncParams, FuncReturns]):
             attributes["inputs"] = f"[{input_str}]"
 
         outputs = getattr(self, "outputs", None)
-        if outputs and not (len(outputs) == 1 and isinstance(outputs[0], _Sentinel)):
-            output_str = ", ".join(repr(o) for o in outputs if not isinstance(o, _Sentinel))
+        if outputs and not (
+            len(outputs) == 1 and isinstance(outputs[0], _Sentinel)
+        ):
+            output_str = ", ".join(
+                repr(o) for o in outputs if not isinstance(o, _Sentinel)
+            )
             attributes["outputs"] = f"[{output_str}]"
 
         if self.tags:
@@ -243,7 +247,7 @@ class _Sentinel(_InputCache[FuncReturns], _BaseOutput[FuncReturns]):
         return self._data
 
     def __repr__(self):
-        return f"Sentinel()"
+        return "Sentinel()"
 
 
 @overload
