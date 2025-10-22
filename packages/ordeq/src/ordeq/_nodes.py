@@ -65,8 +65,8 @@ class Node(Generic[FuncParams, FuncReturns]):
             attributes["inputs"] = f"[{input_str}]"
 
         outputs = getattr(self, "outputs", None)
-        if outputs:
-            output_str = ", ".join(repr(o) for o in outputs)
+        if outputs and not (len(outputs) == 1 and isinstance(outputs[0], _Sentinel)):
+            output_str = ", ".join(repr(o) for o in outputs if not isinstance(o, _Sentinel))
             attributes["outputs"] = f"[{output_str}]"
 
         if self.tags:
@@ -232,12 +232,18 @@ def _sequence_to_tuple(obj: Sequence[T] | T | None) -> tuple[T, ...]:
     return (obj,)  # ty: ignore[invalid-return-type]
 
 
+@dataclass(frozen=True)
 class _Sentinel(_InputCache[FuncReturns], _BaseOutput[FuncReturns]):
+    """Class used to indicate that no outputs were specified for a node.
+    The returned value of the node function will be kept in-memory for
+    the duration of the pipeline run and can be accessed by other nodes.
+    """
+
     def load(self) -> FuncReturns:
         return self._data
 
     def __repr__(self):
-        return "Sentinel"
+        return f"Sentinel()"
 
 
 @overload

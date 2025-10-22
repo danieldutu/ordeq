@@ -1,16 +1,16 @@
 Output:
-Node(name=node_inputs_same_view_twice:hello, outputs=[Sentinel])
+Node(name=node_inputs_same_view_twice:hello)
 NodeGraph:
   Edges:
      node_inputs_same_view_twice:hello -> [node_inputs_same_view_twice:n, node_inputs_same_view_twice:n]
      node_inputs_same_view_twice:n -> []
   Nodes:
-     Node(name=node_inputs_same_view_twice:hello, outputs=[Sentinel])
-     Node(name=node_inputs_same_view_twice:n, inputs=[Sentinel, Sentinel], outputs=[Print()])
+     Node(name=node_inputs_same_view_twice:hello)
+     Node(name=node_inputs_same_view_twice:n, inputs=[Sentinel(), Sentinel()], outputs=[Print()])
 Hello, World! == Hello, World!'
 {Print(): "Hello, World! == Hello, World!'"}
 
 Logging:
-INFO	ordeq.runner	Running node Node(name=node_inputs_same_view_twice:hello, outputs=[Sentinel])
-INFO	ordeq.runner	Running node Node(name=node_inputs_same_view_twice:n, inputs=[Sentinel, Sentinel], outputs=[Print()])
+INFO	ordeq.runner	Running node Node(name=node_inputs_same_view_twice:hello)
+INFO	ordeq.runner	Running node Node(name=node_inputs_same_view_twice:n, inputs=[Sentinel(), Sentinel()], outputs=[Print()])
 INFO	ordeq.io	Saving Print()

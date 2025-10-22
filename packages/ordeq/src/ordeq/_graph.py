@@ -40,12 +40,10 @@ def _build_graph(nodes: Iterable[Node]) -> EdgesType:
         ValueError: if an output is defined by more than one node
     """
 
-    nodes = set(nodes)
-    views = _collect_views(nodes)
     output_to_node: dict = {}
     input_to_nodes: dict = {}
-    edges: dict = {node: [] for node in nodes | views}
-    for node in nodes | views:
+    edges: dict = {node: [] for node in nodes}
+    for node in nodes:
         for output_ in node.outputs:
             if output_ in output_to_node:
                 msg = f"IO {output_} cannot be outputted by more than one node"
@@ -104,7 +102,9 @@ class NodeGraph:
 
     @classmethod
     def from_nodes(cls, nodes: Iterable[Node]) -> Self:
-        return cls(_build_graph(nodes))
+        nodes = set(nodes)
+        views = _collect_views(nodes)
+        return cls(_build_graph(nodes | views))
 
     @property
     def topological_ordering(self) -> tuple[Node, ...]:

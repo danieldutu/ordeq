@@ -72,7 +72,9 @@ A first attempt at completing this using Ordeq would look roughly like this:
 Here's what we have done:
 
 - in an attempt to modularize the logic, we created two nodes: `filter_by_date` and `join_txs_and_clients`.
-- we defined a placeholder IO `txs_filtered` in `catalog.py`. This IO is not associated with any actual data source or sink. It merely serves to pass the output from one node to the other.
+- we defined a placeholder IO `txs_filtered` in `catalog.py`.
+    This IO is not associated with any actual data source or sink.
+    It merely serves to pass the output from one node to the other.
 
 This approach has a couple of downsides:
 

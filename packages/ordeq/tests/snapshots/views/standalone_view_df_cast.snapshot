@@ -12,8 +12,8 @@ NodeGraph:
 4  foo  5    two  2.0
 5  bar  6    two  9.0
 6  foo  7    one  3.0
-7  foo  8  three  4.0)], outputs=[Sentinel])
-     Node(name=standalone_view_df_cast:group_by, inputs=[Sentinel], outputs=[Output(idx=ID1)])
+7  foo  8  three  4.0)])
+     Node(name=standalone_view_df_cast:group_by, inputs=[Sentinel()], outputs=[Output(idx=ID1)])
      A    B    D
 0  bar  4.0  9.0
 1  foo  4.8  8.0
@@ -39,6 +39,6 @@ INFO	ordeq.runner	Running node Node(name=standalone_view_df_cast:cast, inputs=[L
 4  foo  5    two  2.0
 5  bar  6    two  9.0
 6  foo  7    one  3.0
-7  foo  8  three  4.0)], outputs=[Sentinel])
-INFO	ordeq.runner	Running node Node(name=standalone_view_df_cast:group_by, inputs=[Sentinel], outputs=[Output(idx=ID1)])
+7  foo  8  three  4.0)])
+INFO	ordeq.runner	Running node Node(name=standalone_view_df_cast:group_by, inputs=[Sentinel()], outputs=[Output(idx=ID1)])
 INFO	ordeq.io	Saving Output(idx=ID1)
