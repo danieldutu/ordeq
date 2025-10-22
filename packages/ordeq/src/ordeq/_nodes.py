@@ -44,10 +44,10 @@ def _is_view(n: Node) -> bool:
 class Node(Generic[FuncParams, FuncReturns]):
     func: Callable[FuncParams, FuncReturns]
     name: str
-    inputs: tuple[Input | Node, ...]
+    inputs: tuple[Input, ...]
     outputs: tuple[Output, ...]
     tags: list[str] | dict[str, Any] = field(default_factory=list, hash=False)
-    views: tuple[Node, ...] = ()
+    views: tuple[View, ...] = ()
 
     def __post_init__(self):
         """Nodes always have to be hashable"""
@@ -100,14 +100,14 @@ class Node(Generic[FuncParams, FuncReturns]):
 
     @classmethod
     def from_func(
-        cls,
+        cls: T,
         func: Callable[FuncParams, FuncReturns],
         *,
         name: str | None = None,
         inputs: Sequence[Input | Callable] | Input | Callable | None = None,
         outputs: Sequence[Output] | Output | None = None,
         tags: list[str] | dict[str, Any] | None = None,
-    ) -> Node[FuncParams, FuncReturns]:
+    ) -> T:
         """Creates a Node instance.
 
         Args:
@@ -125,14 +125,14 @@ class Node(Generic[FuncParams, FuncReturns]):
         views = []
         for input_ in _sequence_to_tuple(inputs):
             if callable(input_):
-                view = get_node(input_)
-                if not _is_view(view):
+                n = get_node(input_)
+                if not isinstance(n, View):
                     raise ValueError(
                         f"'{input_.__name__}' is not a view "
                         f"and cannot be used as a node input."
                     )
-                inputs_.append(view.outputs[0])
-                views.append(view)
+                inputs_.append(n.outputs[0])
+                views.append(n)
             else:
                 inputs_.append(input_)
 
@@ -259,6 +259,12 @@ class _Sentinel(_InputCache[FuncReturns], _BaseOutput[FuncReturns]):
         return "Sentinel()"
 
 
+@dataclass(frozen=True, kw_only=True)
+class View(Node[FuncParams, FuncReturns]):
+    def __repr__(self):
+        return f"View(name={self.name}, inputs={self.inputs})"
+
+
 @overload
 def node(
     func: Callable[FuncParams, FuncReturns],
@@ -359,7 +365,12 @@ def node(
 
     """
 
-    outputs_ = (_Sentinel(),) if outputs is None else outputs
+    if outputs is None:
+        cls = View
+        outputs_ = [_Sentinel()]
+    else:
+        cls = Node
+        outputs_ = outputs
 
     if func is None:
         # we are called as @node(inputs=...
@@ -371,7 +382,7 @@ def node(
                 # Purpose of this inner is to create a new function from `f`
                 return f(*args, **kwargs)
 
-            inner.__ordeq_node__ = Node.from_func(
+            inner.__ordeq_node__ = cls.from_func(
                 # type: ignore[attr-defined]
                 inner,
                 inputs=inputs,
@@ -389,7 +400,7 @@ def node(
         # The purpose of this wrapper is to create a new function from `func`
         return func(*args, **kwargs)
 
-    wrapper.__ordeq_node__ = Node.from_func(  # type: ignore[attr-defined]
+    wrapper.__ordeq_node__ = cls.from_func(  # type: ignore[attr-defined]
         wrapper, inputs=inputs, outputs=outputs_, tags=tags
     )
     return wrapper

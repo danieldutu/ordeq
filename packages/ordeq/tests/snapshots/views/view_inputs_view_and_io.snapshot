@@ -1,15 +1,15 @@
 Output:
-Node(name=view_inputs_view_and_io:hello)
-Node(name=view_inputs_view_and_io:hello_from_someone, inputs=[Literal('Jane'), Sentinel()])
+View(name=view_inputs_view_and_io:hello, inputs=())
+View(name=view_inputs_view_and_io:hello_from_someone, inputs=(Literal('Jane'), Sentinel()))
 NodeGraph:
   Edges:
      view_inputs_view_and_io:hello -> [view_inputs_view_and_io:hello_from_someone]
      view_inputs_view_and_io:hello_from_someone -> [view_inputs_view_and_io:n]
      view_inputs_view_and_io:n -> []
   Nodes:
-     Node(name=view_inputs_view_and_io:hello)
-     Node(name=view_inputs_view_and_io:hello_from_someone, inputs=[Literal('Jane'), Sentinel()])
-     Node(name=view_inputs_view_and_io:n, inputs=[Sentinel()])
+     View(name=view_inputs_view_and_io:hello, inputs=())
+     View(name=view_inputs_view_and_io:hello_from_someone, inputs=(Literal('Jane'), Sentinel()))
+     View(name=view_inputs_view_and_io:n, inputs=(Sentinel(),))
 I heard that Jane said 'Hello, World!'
 {}
 

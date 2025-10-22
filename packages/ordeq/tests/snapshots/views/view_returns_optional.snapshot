@@ -4,7 +4,7 @@ NodeGraph:
      view_returns_optional:conditional -> [view_returns_optional:n]
      view_returns_optional:n -> []
   Nodes:
-     Node(name=view_returns_optional:conditional)
+     View(name=view_returns_optional:conditional, inputs=())
      Node(name=view_returns_optional:n, inputs=[Sentinel()], outputs=[Print()])
 Higher value!
 {Print(): 'Higher value!'}
@@ -13,7 +13,7 @@ NodeGraph:
      view_returns_optional:conditional -> [view_returns_optional:n]
      view_returns_optional:n -> []
   Nodes:
-     Node(name=view_returns_optional:conditional)
+     View(name=view_returns_optional:conditional, inputs=())
      Node(name=view_returns_optional:n, inputs=[Sentinel()], outputs=[Print()])
 None
 {Print(): None}

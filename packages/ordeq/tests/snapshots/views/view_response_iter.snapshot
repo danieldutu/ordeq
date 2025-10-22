@@ -4,8 +4,8 @@ NodeGraph:
      view_response_iter:concatenate -> []
      view_response_iter:users_lines -> [view_response_iter:concatenate]
   Nodes:
-     Node(name=view_response_iter:concatenate, inputs=[Sentinel()])
-     Node(name=view_response_iter:users_lines, inputs=[Literal(<Response [200]>)])
+     View(name=view_response_iter:concatenate, inputs=(Sentinel(),))
+     View(name=view_response_iter:users_lines, inputs=(Literal(<Response [200]>),))
 b'{'
 b'  "id": 1,'
 b'  "name": "Leanne Graham",'

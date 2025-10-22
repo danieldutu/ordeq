@@ -3,13 +3,13 @@ NodeGraph:
   Edges:
      run_rename_run:print_message -> []
   Nodes:
-     Node(name=run_rename_run:print_message)
+     View(name=run_rename_run:print_message, inputs=())
 Hello from printer
 NodeGraph:
   Edges:
      run_rename_run:print_message -> []
   Nodes:
-     Node(name=run_rename_run:print_message)
+     View(name=run_rename_run:print_message, inputs=())
 Hello from printer
 
 Logging:

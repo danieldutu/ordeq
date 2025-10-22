@@ -1,11 +1,11 @@
 Output:
-Node(name=node_inputs_view:hello)
+View(name=node_inputs_view:hello, inputs=())
 NodeGraph:
   Edges:
      node_inputs_view:hello -> [node_inputs_view:n]
      node_inputs_view:n -> []
   Nodes:
-     Node(name=node_inputs_view:hello)
+     View(name=node_inputs_view:hello, inputs=())
      Node(name=node_inputs_view:n, inputs=[Sentinel()], outputs=[Print()])
 She said 'Hello, World!'
 {Print(): "She said 'Hello, World!'"}
