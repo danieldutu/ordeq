@@ -144,7 +144,6 @@ if __name__ == "__main__":
     run(join_txs_and_clients)
 ```
 
-
 ### Reusing views
 
 Finally, views can be reused easily.

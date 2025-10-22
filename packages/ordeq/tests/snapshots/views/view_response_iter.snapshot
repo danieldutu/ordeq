@@ -4,8 +4,8 @@ NodeGraph:
      view_response_iter:concatenate -> []
      view_response_iter:users_lines -> [view_response_iter:concatenate]
   Nodes:
-     Node(name=view_response_iter:concatenate, inputs=[IO(idx=ID1)], outputs=[IO(idx=ID2)])
-     Node(name=view_response_iter:users_lines, inputs=[Literal(<Response [200]>)], outputs=[IO(idx=ID1)])
+     Node(name=view_response_iter:concatenate, inputs=[Sentinel], outputs=[Sentinel])
+     Node(name=view_response_iter:users_lines, inputs=[Literal(<Response [200]>)], outputs=[Sentinel])
 b'{'
 b'  "id": 1,'
 b'  "name": "Leanne Graham",'
@@ -29,9 +29,9 @@ b'    "catchPhrase": "Multi-layered client-server neural-net",'
 b'    "bs": "harness real-time e-markets"'
 b'  }'
 b'}'
-{IO(idx=ID1): <generator object Response.iter_lines at HASH1>, IO(idx=ID2): None}
+{}
 
 Logging:
 INFO	ordeq.io	Loading Literal(<Response [200]>)
-INFO	ordeq.runner	Running node Node(name=view_response_iter:users_lines, inputs=[Literal(<Response [200]>)], outputs=[IO(idx=ID1)])
-INFO	ordeq.runner	Running node Node(name=view_response_iter:concatenate, inputs=[IO(idx=ID1)], outputs=[IO(idx=ID2)])
+INFO	ordeq.runner	Running node Node(name=view_response_iter:users_lines, inputs=[Literal(<Response [200]>)], outputs=[Sentinel])
+INFO	ordeq.runner	Running node Node(name=view_response_iter:concatenate, inputs=[Sentinel], outputs=[Sentinel])

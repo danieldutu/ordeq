@@ -7,7 +7,7 @@ from typing import Literal, TypeVar
 from ordeq._graph import NodeGraph
 from ordeq._hook import NodeHook, RunHook
 from ordeq._io import Input, Output, _InputCache
-from ordeq._nodes import Node
+from ordeq._nodes import Node, _Sentinel
 from ordeq._resolve import _resolve_hooks, _resolve_runnables_to_nodes
 
 logger = logging.getLogger("ordeq.runner")
@@ -133,7 +133,12 @@ def _run_graph(
             if isinstance(io_obj, _InputCache):
                 io_obj.unpersist()
 
-    return patched_data_store
+    # remove sentinel IO objects from the data store
+    return {
+        k: v
+        for k, v in patched_data_store.items()
+        if not isinstance(k, _Sentinel)
+    }
 
 
 def _patch_io(

@@ -1,17 +1,17 @@
 Output:
-Node(name=node_inputs_view_and_io:hello, outputs=[IO(idx=ID1)])
+Node(name=node_inputs_view_and_io:hello, outputs=[Sentinel])
 NodeGraph:
   Edges:
      node_inputs_view_and_io:hello -> [node_inputs_view_and_io:n]
      node_inputs_view_and_io:n -> []
   Nodes:
-     Node(name=node_inputs_view_and_io:hello, outputs=[IO(idx=ID1)])
-     Node(name=node_inputs_view_and_io:n, inputs=[Literal('Jane'), IO(idx=ID1)], outputs=[Print()])
+     Node(name=node_inputs_view_and_io:hello, outputs=[Sentinel])
+     Node(name=node_inputs_view_and_io:n, inputs=[Literal('Jane'), Sentinel], outputs=[Print()])
 Jane said 'Hello, World!'
-{IO(idx=ID1): 'Hello, World!', Print(): "Jane said 'Hello, World!'"}
+{Print(): "Jane said 'Hello, World!'"}
 
 Logging:
-INFO	ordeq.runner	Running node Node(name=node_inputs_view_and_io:hello, outputs=[IO(idx=ID1)])
+INFO	ordeq.runner	Running node Node(name=node_inputs_view_and_io:hello, outputs=[Sentinel])
 INFO	ordeq.io	Loading Literal('Jane')
-INFO	ordeq.runner	Running node Node(name=node_inputs_view_and_io:n, inputs=[Literal('Jane'), IO(idx=ID1)], outputs=[Print()])
+INFO	ordeq.runner	Running node Node(name=node_inputs_view_and_io:n, inputs=[Literal('Jane'), Sentinel], outputs=[Print()])
 INFO	ordeq.io	Saving Print()

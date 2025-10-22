@@ -1,2 +1,2 @@
 Output:
-Node(name=view_inputs_empty:my_view, outputs=[IO(idx=ID1)])
+Node(name=view_inputs_empty:my_view, outputs=[Sentinel])

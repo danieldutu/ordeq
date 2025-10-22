@@ -8,7 +8,7 @@ from functools import wraps
 from inspect import Signature, signature
 from typing import Any, Generic, ParamSpec, TypeVar, overload
 
-from ordeq._io import Input, Output, IO
+from ordeq._io import Input, Output, _BaseOutput, _InputCache
 
 logger = logging.getLogger("ordeq.nodes")
 
@@ -38,10 +38,10 @@ def infer_node_name_from_func(func: Callable[..., Any]) -> str:
 class Node(Generic[FuncParams, FuncReturns]):
     func: Callable[FuncParams, FuncReturns]
     name: str
-    inputs: tuple[Input | "Node", ...]
+    inputs: tuple[Input | Node, ...]
     outputs: tuple[Output, ...]
     tags: list[str] | dict[str, Any] = field(default_factory=list, hash=False)
-    views: tuple["Node", ...] = ()
+    views: tuple[Node, ...] = ()
 
     def __post_init__(self):
         """Nodes always have to be hashable"""
@@ -81,7 +81,7 @@ class Node(Generic[FuncParams, FuncReturns]):
         name: str | None = None,
         inputs: Sequence[Input] | Input | None = None,
         outputs: Sequence[Output] | Output | None = None,
-    ) -> "Node[FuncParams, FuncReturns]":
+    ) -> Node[FuncParams, FuncReturns]:
         return Node(
             func=self.func,
             name=name or self.name,
@@ -99,7 +99,7 @@ class Node(Generic[FuncParams, FuncReturns]):
         inputs: Sequence[Input | Callable] | Input | Callable | None = None,
         outputs: Sequence[Output] | Output | None = None,
         tags: list[str] | dict[str, Any] | None = None,
-    ) -> "Node[FuncParams, FuncReturns]":
+    ) -> Node[FuncParams, FuncReturns]:
         """Creates a Node instance.
 
         Args:
@@ -232,6 +232,14 @@ def _sequence_to_tuple(obj: Sequence[T] | T | None) -> tuple[T, ...]:
     return (obj,)  # ty: ignore[invalid-return-type]
 
 
+class _Sentinel(_InputCache[FuncReturns], _BaseOutput[FuncReturns]):
+    def load(self) -> FuncReturns:
+        return self._data
+
+    def __repr__(self):
+        return "Sentinel"
+
+
 @overload
 def node(
     func: Callable[FuncParams, FuncReturns],
@@ -333,7 +341,7 @@ def node(
     """
 
     if outputs is None:
-        outputs = (IO(),)
+        outputs = (_Sentinel(),)
 
     if func is None:
         # we are called as @node(inputs=...
@@ -347,7 +355,10 @@ def node(
 
             inner.__ordeq_node__ = Node.from_func(
                 # type: ignore[attr-defined]
-                inner, inputs=inputs, outputs=outputs, tags=tags
+                inner,
+                inputs=inputs,
+                outputs=outputs,
+                tags=tags,
             )
             return inner
 

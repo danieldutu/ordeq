@@ -20,17 +20,9 @@ NodeGraph:
 5     True
 6     True
 7     True
-Name: B, dtype: bool)], outputs=[IO(idx=ID1)])
-     Node(name=standalone_view_df_filter:group_by, inputs=[IO(idx=ID1)], outputs=[IO(idx=ID2)])
-{IO(idx=ID1):      A    B      C    D
-0  NaN  NaN    NaN  NaN
-1  NaN  NaN    NaN  NaN
-2  NaN  NaN    NaN  NaN
-3  NaN  NaN    NaN  NaN
-4  foo  5.0    two  2.0
-5  bar  6.0    two  9.0
-6  foo  7.0    one  3.0
-7  foo  8.0  three  4.0, IO(idx=ID2): None}
+Name: B, dtype: bool)], outputs=[Sentinel])
+     Node(name=standalone_view_df_filter:group_by, inputs=[Sentinel], outputs=[Sentinel])
+{}
 
 Logging:
 INFO	ordeq.io	Loading Literal(     A  B      C    D
@@ -67,8 +59,8 @@ INFO	ordeq.runner	Running node Node(name=standalone_view_df_filter:filter_df, in
 5     True
 6     True
 7     True
-Name: B, dtype: bool)], outputs=[IO(idx=ID1)])
-INFO	ordeq.runner	Running node Node(name=standalone_view_df_filter:group_by, inputs=[IO(idx=ID1)], outputs=[IO(idx=ID2)])
+Name: B, dtype: bool)], outputs=[Sentinel])
+INFO	ordeq.runner	Running node Node(name=standalone_view_df_filter:group_by, inputs=[Sentinel], outputs=[Sentinel])
 
 Typing:
 packages/ordeq/tests/resources/views/standalone_view_df_filter.py:21: error: No overload variant of "where" of "DataFrame" matches argument type "str"  [call-overload]

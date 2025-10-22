@@ -4,24 +4,24 @@ NodeGraph:
      view_returns_optional:conditional -> [view_returns_optional:n]
      view_returns_optional:n -> []
   Nodes:
-     Node(name=view_returns_optional:conditional, outputs=[IO(idx=ID1)])
-     Node(name=view_returns_optional:n, inputs=[IO(idx=ID1)], outputs=[Print()])
+     Node(name=view_returns_optional:conditional, outputs=[Sentinel])
+     Node(name=view_returns_optional:n, inputs=[Sentinel], outputs=[Print()])
 Higher value!
-{IO(idx=ID1): 'Higher value!', Print(): 'Higher value!'}
+{Print(): 'Higher value!'}
 NodeGraph:
   Edges:
      view_returns_optional:conditional -> [view_returns_optional:n]
      view_returns_optional:n -> []
   Nodes:
-     Node(name=view_returns_optional:conditional, outputs=[IO(idx=ID1)])
-     Node(name=view_returns_optional:n, inputs=[IO(idx=ID1)], outputs=[Print()])
+     Node(name=view_returns_optional:conditional, outputs=[Sentinel])
+     Node(name=view_returns_optional:n, inputs=[Sentinel], outputs=[Print()])
 None
-{IO(idx=ID1): None, Print(): None}
+{Print(): None}
 
 Logging:
-INFO	ordeq.runner	Running node Node(name=view_returns_optional:conditional, outputs=[IO(idx=ID1)])
-INFO	ordeq.runner	Running node Node(name=view_returns_optional:n, inputs=[IO(idx=ID1)], outputs=[Print()])
+INFO	ordeq.runner	Running node Node(name=view_returns_optional:conditional, outputs=[Sentinel])
+INFO	ordeq.runner	Running node Node(name=view_returns_optional:n, inputs=[Sentinel], outputs=[Print()])
 INFO	ordeq.io	Saving Print()
-INFO	ordeq.runner	Running node Node(name=view_returns_optional:conditional, outputs=[IO(idx=ID1)])
-INFO	ordeq.runner	Running node Node(name=view_returns_optional:n, inputs=[IO(idx=ID1)], outputs=[Print()])
+INFO	ordeq.runner	Running node Node(name=view_returns_optional:conditional, outputs=[Sentinel])
+INFO	ordeq.runner	Running node Node(name=view_returns_optional:n, inputs=[Sentinel], outputs=[Print()])
 INFO	ordeq.io	Saving Print()
