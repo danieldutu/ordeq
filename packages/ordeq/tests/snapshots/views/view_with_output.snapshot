@@ -1,0 +1,2 @@
+Exception:
+ValueError: 'hello' is not a view and cannot be used as a node input.

@@ -34,6 +34,12 @@ def infer_node_name_from_func(func: Callable[..., Any]) -> str:
     return name
 
 
+def _is_view(n: Node) -> bool:
+    return (
+        len(n.outputs) == 1 and isinstance(n.outputs[0], _Sentinel)
+    )
+
+
 @dataclass(frozen=True, kw_only=True)
 class Node(Generic[FuncParams, FuncReturns]):
     func: Callable[FuncParams, FuncReturns]
@@ -65,9 +71,7 @@ class Node(Generic[FuncParams, FuncReturns]):
             attributes["inputs"] = f"[{input_str}]"
 
         outputs = getattr(self, "outputs", None)
-        if outputs and not (
-            len(outputs) == 1 and isinstance(outputs[0], _Sentinel)
-        ):
+        if outputs and not _is_view(self):
             output_str = ", ".join(
                 repr(o) for o in outputs if not isinstance(o, _Sentinel)
             )
@@ -122,6 +126,11 @@ class Node(Generic[FuncParams, FuncReturns]):
         for input_ in _sequence_to_tuple(inputs):
             if callable(input_):
                 view = get_node(input_)
+                if not _is_view(view):
+                    raise ValueError(
+                        f"'{input_.__name__}' is not a view "
+                        f"and cannot be used as a node input."
+                    )
                 inputs_.append(view.outputs[0])
                 views.append(view)
             else:
