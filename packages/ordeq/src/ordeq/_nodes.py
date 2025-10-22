@@ -236,7 +236,7 @@ def _sequence_to_tuple(obj: Sequence[T] | T | None) -> tuple[T, ...]:
     return (obj,)  # ty: ignore[invalid-return-type]
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class _Sentinel(_InputCache[FuncReturns], _BaseOutput[FuncReturns]):
     """Class used to indicate that no outputs were specified for a node.
     The returned value of the node function will be kept in-memory for
