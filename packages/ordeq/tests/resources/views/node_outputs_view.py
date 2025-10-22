@@ -1,8 +1,7 @@
-from ordeq import node, view
-from ordeq._nodes import get_node
+from ordeq import node
 
 
-@view
+@node
 def hello() -> str:
     return "Hello, World!"
 

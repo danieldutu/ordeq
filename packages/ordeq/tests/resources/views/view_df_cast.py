@@ -1,4 +1,4 @@
-from ordeq import node, run, view
+from ordeq import node, run
 import pandas as pd
 from ordeq_common import Literal
 
@@ -14,7 +14,7 @@ DataFrame = Literal(
 )
 
 
-@view(inputs=DataFrame)
+@node(inputs=DataFrame)
 def df_casted(df: pd.DataFrame) -> pd.DataFrame:
     df["A"] = df["A"].astype("string")
     return df

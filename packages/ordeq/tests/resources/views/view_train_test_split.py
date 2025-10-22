@@ -1,4 +1,4 @@
-from ordeq import node, run, view
+from ordeq import node, run
 from ordeq_common import Literal
 from sklearn.datasets import load_iris
 from sklearn.model_selection import train_test_split
@@ -11,7 +11,7 @@ model = Literal(LinearRegression())
 Split = tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]
 
 
-@view(inputs=iris)
+@node(inputs=iris)
 def split(df: pd.DataFrame) -> Split:
     X, y = df['data'], df['target']
     return train_test_split(

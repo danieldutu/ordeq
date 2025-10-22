@@ -1,14 +1,14 @@
-from ordeq import node, run, view
-from ordeq._nodes import get_view
+from ordeq import node, run
+from ordeq._nodes import get_node
 from ordeq_common import Literal, Print
 
 
-@view
+@node
 def hello() -> tuple[str, str]:
     return "Hello", "world"
 
 
-print(repr(get_view(hello)))
+print(repr(get_node(hello)))
 
 
 @node(inputs=[hello, Literal("!!!")], outputs=Print())

@@ -1,10 +1,10 @@
-from ordeq import node, run, view
+from ordeq import node, run
 from ordeq_common import Literal
 
 hello_io = Literal("Hello")
 
 
-@view(inputs=hello_io)
+@node(inputs=hello_io)
 def hello_world(hello: str) -> tuple[str, str]:
     return hello, "World!"
 

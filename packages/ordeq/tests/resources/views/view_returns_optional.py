@@ -1,10 +1,10 @@
-from ordeq import node, run, view
+from ordeq import node, run
 from ordeq_common import Print
 
 glob = 2
 
 
-@view
+@node
 def conditional() -> None | str:
     if glob > 2:
         return "Higher value!"

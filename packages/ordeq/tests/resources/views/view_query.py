@@ -1,5 +1,4 @@
-from ordeq import node, run, view
-from ordeq_duckdb import DuckDBCSV
+from ordeq import node, run
 import duckdb
 from ordeq_common import Literal
 
@@ -7,7 +6,7 @@ db = duckdb.connect(":memory:")
 connection = Literal(db)
 
 
-@view(inputs=connection)
+@node(inputs=connection)
 def selected_range(conn: duckdb.DuckDBPyConnection) -> duckdb.DuckDBPyRelation:
     return conn.sql("SELECT * from range(3)")
 

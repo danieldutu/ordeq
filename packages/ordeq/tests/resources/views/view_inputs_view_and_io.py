@@ -1,22 +1,22 @@
-from ordeq import node, run, view
-from ordeq._nodes import get_view
+from ordeq import node, run
+from ordeq._nodes import get_node
 from ordeq_common import Literal
 
 
-@view
+@node
 def hello() -> str:
     return "Hello, World!"
 
 
-print(repr(get_view(hello)))
+print(repr(get_node(hello)))
 
 
-@view(inputs=[Literal("Jane"), hello])
+@node(inputs=[Literal("Jane"), hello])
 def hello_from_someone(name: str, v: str) -> str:
     return f"{name} said '{v}'"
 
 
-print(repr(get_view(hello_from_someone)))
+print(repr(get_node(hello_from_someone)))
 
 
 @node(inputs=hello_from_someone)

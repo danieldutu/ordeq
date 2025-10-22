@@ -1,4 +1,4 @@
-from ordeq import node, run, view
+from ordeq import node, run
 import pandas as pd
 from ordeq_common import Literal
 
@@ -14,7 +14,7 @@ dataframe = Literal(
 )
 
 
-@view(inputs=dataframe)
+@node(inputs=dataframe)
 def df_selected(df: pd.DataFrame) -> pd.DataFrame:
     return df["A"].to_frame()
 

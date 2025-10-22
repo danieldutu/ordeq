@@ -8,7 +8,7 @@ from ordeq._graph import (
     _find_topological_ordering,
     _nodes,
 )
-from ordeq._nodes import Node, View
+from ordeq._nodes import Node
 from ordeq_common import StringBuffer
 
 A, B, C, D, E, F = [StringBuffer(c) for c in "ABCDEF"]
@@ -145,25 +145,25 @@ def test_collect_views():
     assert _collect_views({node1}) == set()
 
     # Node with a single view
-    view1 = Mock(spec=View)
+    view1 = Mock(spec=Node)
     view1.views = []
     node2 = Mock(spec=Node)
     node2.views = [view1]
     assert _collect_views({node2}) == {view1}
 
     # Node with multiple views
-    view2 = Mock(spec=View)
+    view2 = Mock(spec=Node)
     view2.views = []
-    view3 = Mock(spec=View)
+    view3 = Mock(spec=Node)
     view3.views = []
     node3 = Mock()
     node3.views = [view2, view3]
     assert _collect_views({node3}) == {view2, view3}
 
     # Nested views: a view that itself has a view
-    nested_view = Mock(spec=View)
+    nested_view = Mock(spec=Node)
     nested_view.views = []
-    view4 = Mock(spec=View)
+    view4 = Mock(spec=Node)
     view4.views = [nested_view]
     node4 = Mock(spec=Node)
     node4.views = [view4]

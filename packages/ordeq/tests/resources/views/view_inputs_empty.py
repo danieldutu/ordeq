@@ -1,10 +1,10 @@
-from ordeq import view
-from ordeq._nodes import get_view
+from ordeq import node
+from ordeq._nodes import get_node
 
 
-@view()
+@node()
 def my_view() -> None:
     print("Hello, world!")
 
 
-print(repr(get_view(my_view)))
+print(repr(get_node(my_view)))

@@ -1,4 +1,4 @@
-from ordeq import node, run, view
+from ordeq import node, run
 from ordeq_common import Literal
 import pandas as pd
 
@@ -14,7 +14,7 @@ class MockDuckDbValues:
 csv = Literal(MockDuckDbValues((1, 2, 3)))
 
 
-@view(inputs=csv)
+@node(inputs=csv)
 def csv_as_df(data: MockDuckDbValues) -> pd.DataFrame:
     return data.to_df()
 

@@ -1,6 +1,6 @@
-from ordeq import view
+from ordeq import node
 
 
-@view(outputs=None)
+@node(outputs=None)
 def view() -> str:
     return "Hello, World!"

@@ -1,2 +1,2 @@
 Output:
-View(name=view_inputs_empty:my_view, inputs=())
+Node(name=view_inputs_empty:my_view, outputs=[IO(idx=ID1)])

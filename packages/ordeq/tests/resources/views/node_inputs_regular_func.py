@@ -1,5 +1,4 @@
 from ordeq import node
-from ordeq._nodes import get_node
 
 
 def func() -> str:

@@ -1,4 +1,4 @@
-from ordeq import node, view, run
+from ordeq import node, run
 import pandas as pd
 from ordeq import Output
 from ordeq_common import Literal
@@ -21,7 +21,7 @@ def filter_df(df: pd.DataFrame, condition: str) -> pd.DataFrame:
     return df.where(condition)
 
 
-df_filtered = view(filter_df, inputs=[dataframe, fltr])
+df_filtered = node(filter_df, inputs=[dataframe, fltr])
 
 
 class PandasHead(Output[pd.DataFrame]):

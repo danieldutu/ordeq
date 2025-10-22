@@ -1,4 +1,4 @@
-from ordeq import node, run, IO, view
+from ordeq import node, run, IO
 from ordeq_common import Literal
 
 placeholder = IO()
@@ -11,7 +11,7 @@ def hello_from_someone(name: str, v: str) -> str:
     return f"{name} said '{v}'"
 
 
-@view(inputs=placeholder)
+@node(inputs=placeholder)
 def what_i_heard(v: str) -> None:
     print(f"I heard that {v}")
 

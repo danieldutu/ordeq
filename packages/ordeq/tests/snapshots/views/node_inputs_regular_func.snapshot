@@ -1,2 +1,2 @@
 Exception:
-ValueError: 'func' is not a view.
+ValueError: 'func' is not a node

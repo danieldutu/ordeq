@@ -1,4 +1,4 @@
-from ordeq import node, run, view
+from ordeq import node, run
 from ordeq import Output
 import pandas as pd
 from ordeq_common import Literal
@@ -20,7 +20,7 @@ def cast(df: pd.DataFrame) -> pd.DataFrame:
     return df
 
 
-df_casted = view(cast, inputs=dataframe)
+df_casted = node(cast, inputs=dataframe)
 
 
 class PandasHead(Output[pd.DataFrame]):

@@ -1,7 +1,7 @@
 from collections.abc import Iterable
 from graphlib import TopologicalSorter
 
-from ordeq._nodes import Node, View
+from ordeq._nodes import Node
 
 try:
     from typing import Self  # type: ignore[attr-defined]
@@ -10,7 +10,7 @@ except ImportError:
 EdgesType = dict[Node, list[Node]]
 
 
-def _collect_views(nodes: set[Node]) -> set[View]:
+def _collect_views(nodes: set[Node]) -> set[Node]:
     """Recursively collects all views from the given nodes.
 
     Args:
@@ -27,44 +27,6 @@ def _collect_views(nodes: set[Node]) -> set[View]:
     return views
 
 
-def _replace_view_inputs_with_sentinel_ios(*nodes: Node):
-    """Replaces any view inputs in the given nodes with their sentinel IOs.
-
-    Args:
-        nodes: set of `Node` objects
-
-    Returns:
-        a list of `Node` objects with view inputs replaced
-    """
-
-    replaced = []
-    for node in nodes:
-        inputs = []
-        for i, input_ in enumerate(node.inputs):
-            if isinstance(input_, View):
-                inputs.append(input_.outputs[0])
-            else:
-                inputs.append(input_)
-        replaced.append(node._replace(inputs=inputs))  # type: ignore[arg-type]
-    return replaced
-
-
-def _expand_nodes_with_views(nodes: Iterable[Node]) -> list[Node]:
-    """Expands the collection of nodes to include any views they depend on,
-    and replaces view inputs with their sentinel IOs.
-
-    Args:
-        nodes: iterable of `Node` objects
-
-    Returns:
-        a list of nodes objects with views expanded and inputs replaced
-    """
-
-    nodes = set(nodes)
-    nodes |= _collect_views(nodes)
-    return _replace_view_inputs_with_sentinel_ios(*nodes)
-
-
 def _build_graph(nodes: Iterable[Node]) -> EdgesType:
     """Builds a mapping of node to node(s), i.e., the edge map of a graph.
 
@@ -78,10 +40,12 @@ def _build_graph(nodes: Iterable[Node]) -> EdgesType:
         ValueError: if an output is defined by more than one node
     """
 
+    nodes = set(nodes)
+    views = _collect_views(nodes)
     output_to_node: dict = {}
     input_to_nodes: dict = {}
-    edges: dict = {node: [] for node in nodes}
-    for node in nodes:
+    edges: dict = {node: [] for node in nodes | views}
+    for node in nodes | views:
         for output_ in node.outputs:
             if output_ in output_to_node:
                 msg = f"IO {output_} cannot be outputted by more than one node"
@@ -140,7 +104,7 @@ class NodeGraph:
 
     @classmethod
     def from_nodes(cls, nodes: Iterable[Node]) -> Self:
-        return cls(_build_graph(_expand_nodes_with_views(nodes)))
+        return cls(_build_graph(nodes))
 
     @property
     def topological_ordering(self) -> tuple[Node, ...]:
