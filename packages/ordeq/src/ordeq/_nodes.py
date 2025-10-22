@@ -340,8 +340,7 @@ def node(
 
     """
 
-    if outputs is None:
-        outputs = (_Sentinel(),)
+    outputs_ = (_Sentinel(),) if outputs is None else outputs
 
     if func is None:
         # we are called as @node(inputs=...
@@ -357,7 +356,7 @@ def node(
                 # type: ignore[attr-defined]
                 inner,
                 inputs=inputs,
-                outputs=outputs,
+                outputs=outputs_,
                 tags=tags,
             )
             return inner
@@ -372,7 +371,7 @@ def node(
         return func(*args, **kwargs)
 
     wrapper.__ordeq_node__ = Node.from_func(  # type: ignore[attr-defined]
-        wrapper, inputs=inputs, outputs=outputs, tags=tags
+        wrapper, inputs=inputs, outputs=outputs_, tags=tags
     )
     return wrapper
 

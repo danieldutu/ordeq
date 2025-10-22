@@ -6,6 +6,7 @@ They are ideal to reflect common transformations, such as:
 - filtering, parsing, or selecting data
 - casting specific value(s) in the data
 - converting inputs from one type to another (say, from Pandas to Spark DataFrame)
+- selecting a device for model training (say, CPU vs GPU)
 
 Often, we don't want to save the result of these transformations.
 Instead, we want to pass along the result directly to a subsequent transformation.
@@ -21,7 +22,7 @@ Suppose we're tasked to:
 
 A first attempt at completing this using Ordeq would look roughly like this:
 
-=== "nodes.py"
+=== "pipeline.py"
 
     ```python
     import catalog
@@ -83,15 +84,15 @@ This approach has a couple of downsides:
 
 Using views, we can edit the example above to as follows:
 
-=== "nodes.py"
+=== "pipeline.py"
 
     ```python
     import catalog
-    from ordeq import node, view
+    from ordeq import node
     from pyspark.sql import DataFrame
 
 
-    @view(inputs=[catalog.txs, catalog.date])
+    @node(inputs=[catalog.txs, catalog.date])
     def txs_filtered(txs: DataFrame, date: str) -> DataFrame:
         return txs.filter(txs.date == date)
 
@@ -117,7 +118,7 @@ Using views, we can edit the example above to as follows:
     txs_and_clients = SparkHiveTable(table="txs_and_clients")
     ```
 
-=== "\__main__.py"
+=== "\_\_main\_\_.py"
 
     ```python
     from nodes import filter_by_date, join_txs_and_clients
